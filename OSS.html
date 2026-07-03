@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Stop Solutions | Build Your Brand & Grow Your Business</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AlpineJS for interactive components, modals, filters, and calculator state -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Inter & Montserrat Fonts for gorgeous corporate typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .heading-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Custom Brand Color Definitions matching ChatGPT Image Jun 18, 2026, 07_57_46 PM.png */
+        .brand-navy { background-color: #01204E; }
+        .text-brand-navy { color: #01204E; }
+        .border-brand-navy { border-color: #01204E; }
+        
+        .brand-orange { background-color: #F7941E; }
+        .text-brand-orange { color: #F7941E; }
+        .border-brand-orange { border-color: #F7941E; }
+
+        /* Background swoops resembling poster elements */
+        .bg-gradient-poster {
+            background: linear-gradient(135deg, #01204E 0%, #023375 100%);
+        }
+        .diagonal-divider {
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+        
+        /* Custom Scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased" x-data="ossApp()">
+
+    <!-- TOP NOTIFICATION BANNER -->
+    <div class="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white text-center py-2 px-4 text-xs md:text-sm font-semibold tracking-wide shadow-md z-50 relative flex items-center justify-center gap-2">
+        <span class="inline-block animate-bounce">🔥</span>
+        <span>Start with a <strong>7-Day Risk-Free Trial</strong> for any premium business service. No risk, no commitment!</span>
+        <a href="#trial-section" class="underline hover:text-navy-100 transition ml-1 font-bold">Claim Trial Now &rarr;</a>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Brand Logo utilizing the official "OSS Logo.jpg" with a robust code fallback -->
+            <div class="flex items-center gap-3">
+                <img src="/Users/sahil/Desktop/OSS Folder/OSS Logo.jpg" alt="One Stop Solutions Logo" class="h-14 md:h-16 w-auto object-contain rounded-lg transition-transform hover:scale-105 duration-200" onerror="this.style.display='none'; document.getElementById('fallback-header-logo').style.display='flex';">
+                
+                <!-- Fallback logo if the image fails to load -->
+                <div id="fallback-header-logo" style="display: none;" class="items-center gap-3">
+                    <div class="relative flex items-center justify-center w-14 h-14 rounded-full bg-slate-100 shadow-inner border border-slate-200">
+                        <!-- Custom SVG representing official blue circle with ascending bars and orange "SS" -->
+                        <svg class="w-10 h-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="45" cy="50" r="32" stroke="#01204E" stroke-width="8" />
+                            <rect x="30" y="44" width="6" height="18" rx="2" fill="#01204E" />
+                            <rect x="40" y="34" width="6" height="28" rx="2" fill="#01204E" />
+                            <path d="M 52,43 C 52,36 64,36 64,43 C 64,50 52,48 52,55 C 52,62 64,62 64,55" stroke="#F7941E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M 68,43 C 68,36 80,36 80,43 C 80,50 68,48 68,55 C 68,62 80,62 80,55" stroke="#F7941E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <h1 class="font-black text-2xl tracking-tighter text-[#01204E] heading-font flex items-center gap-1">ONE STOP <span class="text-[#F7941E]">SOLUTIONS</span></h1>
+                        <p class="text-[10px] font-bold text-[#01204E] tracking-widest uppercase mt-0.5 opacity-90">All Business Solutions Under One Roof</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Link Navigation -->
+            <nav class="flex items-center gap-4 lg:gap-8 text-xs sm:text-sm font-bold text-slate-600">
+                <a href="#services-grid" class="hover:text-[#01204E] transition border-b-2 border-transparent hover:border-[#F7941E] pb-1">Services</a>
+                <a href="#compliance-hub" class="hover:text-[#01204E] transition border-b-2 border-transparent hover:border-[#F7941E] pb-1">Compliances</a>
+                <a href="#package-customizer" class="hover:text-[#01204E] transition border-b-2 border-transparent hover:border-[#F7941E] pb-1">Pricing Tool</a>
+                <a href="#compliance-checker" class="hover:text-[#01204E] transition border-b-2 border-transparent hover:border-[#F7941E] pb-1">Eligibility Quiz</a>
+                <a href="#contact-footer" class="bg-[#01204E] text-white hover:bg-opacity-90 px-4 py-2 rounded-lg transition shadow-md flex items-center gap-1">
+                    <i data-lucide="phone" class="w-3.5 h-3.5"></i> Call 7011593567
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-gradient-poster text-white py-12 md:py-20 px-4 overflow-hidden shadow-2xl diagonal-divider">
+        <!-- Abstract geometric decoration matching the background arcs on the poster -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-[#F7941E] opacity-10 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3 pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-500 opacity-20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            <!-- Left Hero Text -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-[#F7941E]/15 border border-[#F7941E]/30 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wider text-[#F7941E] uppercase">
+                    <span class="w-2 h-2 rounded-full bg-[#F7941E] animate-ping"></span>
+                    Verified Business Accelerator
+                </div>
+                <h2 class="text-3xl md:text-5xl lg:text-6xl font-black heading-font tracking-tight leading-none">
+                    WE HELP YOU <br>
+                    <span class="text-[#F7941E] drop-shadow-sm">BUILD YOUR BRAND</span><br>
+                    & GROW YOUR BUSINESS
+                </h2>
+                
+                <!-- START GROW SCALE dynamic badges -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm md:text-base font-bold">
+                    <span class="px-4 py-1.5 bg-white/10 rounded-full border border-white/20 flex items-center gap-1.5">
+                        <span class="text-[#F7941E]">✦</span> START
+                    </span>
+                    <span class="px-4 py-1.5 bg-white/10 rounded-full border border-white/20 flex items-center gap-1.5">
+                        <span class="text-[#F7941E]">✦</span> GROW
+                    </span>
+                    <span class="px-4 py-1.5 bg-white/10 rounded-full border border-white/20 flex items-center gap-1.5">
+                        <span class="text-[#F7941E]">✦</span> SCALE
+                    </span>
+                </div>
+                
+                <p class="text-slate-300 text-base md:text-lg max-w-xl mx-auto lg:mx-0 font-light">
+                    Establish your digital footprint, handle legal compliances seamlessly, manage accounts, and supercharge marketing with professional guidance. Everything your business needs is now right under one single roof!
+                </p>
+
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#services-grid" class="w-full sm:w-auto px-8 py-4 bg-[#F7941E] hover:bg-orange-600 text-white font-bold rounded-xl shadow-lg shadow-orange-500/30 transition transform hover:-translate-y-1 text-center flex items-center justify-center gap-2">
+                        <span>Explore Our Services</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#package-customizer" class="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/30 transition text-center">
+                        Plan Builder Tool
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Hero Card (Highly converting 3D-styled 7 DAY TRIAL BADGE) -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="w-full max-w-sm bg-white text-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl border border-slate-100 transform hover:scale-105 transition duration-300 relative">
+                    <!-- Ribbon -->
+                    <div class="absolute -top-3 -right-3 bg-red-500 text-white text-xs font-black uppercase px-4 py-1.5 rounded-full shadow-lg tracking-widest transform rotate-12 animate-pulse">
+                        Risk Free!
+                    </div>
+                    
+                    <div class="text-center space-y-4">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-100 text-[#F7941E] mb-2 shadow-inner">
+                            <i data-lucide="award" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-3xl font-black tracking-tight text-[#01204E] heading-font leading-none">
+                            7 DAY TRIAL
+                        </h3>
+                        <p class="text-sm font-bold text-orange-600 uppercase tracking-widest">
+                            Experience Premium Services
+                        </p>
+                        <div class="w-full h-px bg-slate-100 my-2"></div>
+                        <p class="text-slate-500 text-xs leading-relaxed">
+                            We are confident in our results. Test-drive our professional handling and digital solutions for a full week before you commit. Absolutely no upfront charges, risk-free & secure setup!
+                        </p>
+                        <div class="pt-4">
+                            <a href="https://wa.me/917011593567?text=Hi%20One%20Stop%20Solutions,%20I%20want%20to%20activate%20my%207-Day%20Trial!" 
+                               target="_blank" 
+                               class="block w-full py-3.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl shadow-lg shadow-green-600/30 transition flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.963C16.588 2.015 14.117 1 11.503 1c-5.44 0-9.866 4.372-9.87 9.802 0 1.814.48 3.59 1.39 5.169l-.993 3.63 3.771-.976zm11.565-6.802c-.27-.135-1.598-.788-1.848-.879-.25-.09-.432-.136-.613.136-.18.272-.7.879-.858 1.06-.16.182-.318.204-.589.07-2.28-1.124-3.51-1.83-4.9-4.223-.367-.63.367-.585 1.05-1.948.12-.243.06-.453-.03-.589-.09-.135-.613-1.477-.84-2.022-.22-.53-.443-.457-.613-.466-.16-.008-.34-.01-.52-.01-.18 0-.477.067-.727.34-.25.272-.953.931-.953 2.27 0 1.338.977 2.628 1.114 2.81.135.183 1.92 2.931 4.652 4.114.65.28 1.157.446 1.55.572.653.208 1.248.178 1.717.108.524-.078 1.598-.654 1.824-1.28.227-.627.227-1.163.16-1.272-.068-.11-.25-.181-.52-.316z"/>
+                                </svg>
+                                <span>CLAIM TRIAL &rarr;</span>
+                            </a>
+                            <p class="text-[10px] text-slate-400 mt-2 font-semibold">NO COMMITMENT • NO CREDIT CARD REQUIRED</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE ELIGIBILITY COMPLIANCE CHECKER -->
+    <section id="compliance-checker" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" x-data="{
+        currentStep: 1,
+        bizType: '',
+        turnover: '',
+        interstate: null,
+        showResult: false,
+        getRequiredCompliances() {
+            let list = [];
+            if (this.bizType === 'pvt') {
+                list.push({name: 'Company Registration & Compliance', desc: 'Mandatory for Private Limited businesses to operate legally under MCA.'});
+            }
+            if (this.turnover === 'above40' || this.interstate === 'yes') {
+                list.push({name: 'GST Registration & Filing', desc: 'Legally required for sales above statutory limits or out-of-state trade.'});
+            }
+            if (this.bizType === 'brand' || this.bizType === 'pvt') {
+                list.push({name: 'Trademark (TM) Registration', desc: 'Secure and protect your unique brand name, logo, and identity from competitors.'});
+            }
+            list.push({name: 'Shop & Establishment Registration', desc: 'State mandatory labor laws certification for standard physical or commercial spaces.'});
+            list.push({name: 'Professional Tax Registration & PF/ESI', desc: 'Critical for corporate payroll and employer compliance, mandatory once headcount grows.'});
+            return list;
+        },
+        resetQuiz() {
+            this.currentStep = 1;
+            this.bizType = '';
+            this.turnover = '';
+            this.interstate = null;
+            this.showResult = false;
+        }
+    }">
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-10 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 bg-[#F7941E] w-3 h-full"></div>
+            
+            <div class="max-w-3xl">
+                <div class="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-widest mb-2">
+                    <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                    Interactive Compliance Quiz
+                </div>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-[#01204E] heading-font mb-4">
+                    Find Out Which Legal Compliances Your Business Needs
+                </h3>
+                <p class="text-slate-500 text-sm md:text-base mb-8">
+                    Answer 3 quick questions about your business model to get an instant checklist of legal registrations required to operate safely in India.
+                </p>
+
+                <!-- STEP 1 -->
+                <div x-show="currentStep === 1" class="space-y-4">
+                    <p class="font-bold text-slate-700 text-sm">Step 1: What is your business structure?</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button @click="bizType = 'individual'; currentStep = 2" class="p-4 border-2 border-slate-200 rounded-xl hover:border-[#01204E] hover:bg-slate-50 text-left font-bold transition">
+                            🧑‍💻 Individual / Sole Proprietor
+                        </button>
+                        <button @click="bizType = 'pvt'; currentStep = 2" class="p-4 border-2 border-slate-200 rounded-xl hover:border-[#01204E] hover:bg-slate-50 text-left font-bold transition">
+                            🏢 Private Limited / LLP
+                        </button>
+                        <button @click="bizType = 'brand'; currentStep = 2" class="p-4 border-2 border-slate-200 rounded-xl hover:border-[#01204E] hover:bg-slate-50 text-left font-bold transition">
+                            🚀 E-Commerce / Creator Brand
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div x-show="currentStep === 2" class="space-y-4" style="display: none;">
+                    <p class="font-bold text-slate-700 text-sm">Step 2: What is your expected annual turnover?</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button @click="turnover = 'under20'; currentStep = 3" class="p-4 border-2 border-slate-200 rounded-xl hover:border-[#01204E] hover:bg-slate-50 text-left font-bold transition">
+                            🌱 Under ₹20 Lakhs
+                        </button>
+                        <button @click="turnover = 'under40'; currentStep = 3" class="p-4 border-2 border-slate-200 rounded-xl hover:border-[#01204E] hover:bg-slate-50 text-left font-bold transition">
+                            📈 ₹20 Lakhs to ₹40 Lakhs
+                        </button>
+                        <button @click="turnover = 'above40'; currentStep = 3" class="p-4 border-2 border-slate-200 rounded-xl hover:border-[#01204E] hover:bg-slate-50 text-left font-bold transition">
+                            🔥 Above ₹40 Lakhs
+                        </button>
+                    </div>
+                    <button @click="currentStep = 1" class="text-xs text-slate-400 hover:underline mt-2 inline-block">&larr; Back to Step 1</button>
+                </div>
+
+                <!-- STEP 3 -->
+                <div x-show="currentStep === 3" class="space-y-4" style="display: none;">
+                    <p class="font-bold text-slate-700 text-sm">Step 3: Will you sell products or services outside your state?</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button @click="interstate = 'yes'; showResult = true; currentStep = 4" class="p-4 border-2 border-slate-200 rounded-xl hover:border-[#01204E] hover:bg-slate-50 text-left font-bold transition">
+                            ✈️ Yes (Interstate Sales / E-commerce)
+                        </button>
+                        <button @click="interstate = 'no'; showResult = true; currentStep = 4" class="p-4 border-2 border-slate-200 rounded-xl hover:border-[#01204E] hover:bg-slate-50 text-left font-bold transition">
+                            📍 No (Strictly Intra-state Local Business)
+                        </button>
+                    </div>
+                    <button @click="currentStep = 2" class="text-xs text-slate-400 hover:underline mt-2 inline-block">&larr; Back to Step 2</button>
+                </div>
+
+                <!-- RESULT PANEL -->
+                <div x-show="showResult" class="space-y-6 pt-2" style="display: none;">
+                    <div class="bg-[#01204E]/5 border border-[#01204E]/10 p-5 rounded-2xl">
+                        <h4 class="font-black text-lg text-[#01204E] flex items-center gap-2 mb-4">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-green-600"></i>
+                            Your Custom Compliance Checklist:
+                        </h4>
+                        
+                        <div class="space-y-3">
+                            <template x-for="item in getRequiredCompliances()" :key="item.name">
+                                <div class="flex items-start gap-3 bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                                    <span class="text-orange-500 font-bold mt-0.5">✔</span>
+                                    <div>
+                                        <h5 class="font-bold text-slate-800 text-sm" x-text="item.name"></h5>
+                                        <p class="text-xs text-slate-500" x-text="item.desc"></p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a :href="'https://wa.me/917011593567?text=Hi!%20I%20completed%20the%20OSS%20Compliance%20Quiz.%20My%20details:%20Structure:%20' + bizType + ',%20Turnover:%20' + turnover + ',%20Interstate:%20' + interstate + '.%20I%20want%20to%20register!'" 
+                           target="_blank" 
+                           class="px-6 py-3.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-green-600/20 text-sm">
+                            <i data-lucide="message-square" class="w-4 h-4"></i> Get Registered on WhatsApp
+                        </a>
+                        <button @click="resetQuiz()" class="px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition text-sm">
+                            Restart Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICE TILES GRID -->
+    <section id="services-grid" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center space-y-3 mb-12">
+            <span class="px-4 py-1.5 bg-[#01204E]/5 rounded-full text-xs font-bold text-[#01204E] tracking-widest uppercase">
+                Expert Agency Handlers
+            </span>
+            <h3 class="text-3xl md:text-5xl font-black text-[#01204E] heading-font leading-none">
+                OUR PREMIUM SERVICES
+            </h3>
+            <p class="text-slate-500 max-w-xl mx-auto text-sm md:text-base">
+                Click any service below to explore complete details, optimize your digital asset setup, and claim your 7-Day trial execution.
+            </p>
+        </div>
+
+        <!-- 8 Core Service Cards with custom pop-ups and full feature highlights -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Card 1: YouTube Handling -->
+            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between"
+                 x-data="{ detailsOpen: false }">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center">
+                            <i data-lucide="youtube" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest bg-red-50 text-red-600 px-2.5 py-1 rounded-full font-bold">YouTube</span>
+                    </div>
+                    <h4 class="font-extrabold text-lg text-slate-900 mb-3 heading-font tracking-tight uppercase">YOUTUBE HANDLING</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 mb-6 font-medium">
+                        <li class="flex items-center gap-2"><span class="text-red-500 text-xs">●</span> Channel Setup</li>
+                        <li class="flex items-center gap-2"><span class="text-red-500 text-xs">●</span> SEO Optimization</li>
+                        <li class="flex items-center gap-2"><span class="text-red-500 text-xs">●</span> Video Strategy</li>
+                        <li class="flex items-center gap-2"><span class="text-red-500 text-xs">●</span> Thumbnails Design</li>
+                        <li class="flex items-center gap-2"><span class="text-red-500 text-xs">●</span> Growth & Management</li>
+                    </ul>
+                </div>
+                
+                <div class="px-6 pb-6 pt-0 space-y-2">
+                    <a href="https://wa.me/917011593567?text=Hi!%20I%20want%20to%20grow%20my%20YouTube%20Channel%20with%20One%20Stop%20Solutions." 
+                       target="_blank" 
+                       class="block w-full text-center bg-[#ea4335] text-white py-3 rounded-xl text-xs font-black tracking-wider uppercase hover:bg-red-600 shadow-md hover:shadow-lg transition">
+                        GROW YOUR YOUTUBE CHANNEL
+                    </a>
+                    <button @click="detailsOpen = !detailsOpen" class="w-full text-center text-slate-400 hover:text-slate-600 text-xs font-semibold py-1">
+                        <span x-text="detailsOpen ? 'Hide Info' : 'Show Deliverables &rarr;'"></span>
+                    </button>
+                    
+                    <div x-show="detailsOpen" class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl space-y-1" style="display: none;">
+                        <p class="font-bold text-[#01204E]">Includes:</p>
+                        <p>✓ Competitor channel intelligence audit</p>
+                        <p>✓ Optimization of video tags, titles & dynamic description presets</p>
+                        <p>✓ CTR-boosting custom graphic thumbnail design templates</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Social Media Handling -->
+            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between"
+                 x-data="{ detailsOpen: false }">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center">
+                            <i data-lucide="instagram" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest bg-purple-50 text-purple-600 px-2.5 py-1 rounded-full font-bold">Instagram</span>
+                    </div>
+                    <h4 class="font-extrabold text-lg text-slate-900 mb-3 heading-font tracking-tight uppercase">SOCIAL MEDIA HANDLING</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 mb-6 font-medium">
+                        <li class="flex items-center gap-2"><span class="text-purple-500 text-xs">●</span> Content Creation</li>
+                        <li class="flex items-center gap-2"><span class="text-purple-500 text-xs">●</span> Posting Schedule</li>
+                        <li class="flex items-center gap-2"><span class="text-purple-500 text-xs">●</span> Social Media Strategy</li>
+                        <li class="flex items-center gap-2"><span class="text-purple-500 text-xs">●</span> Daily Management</li>
+                        <li class="flex items-center gap-2"><span class="text-purple-500 text-xs">●</span> Engagement & Growth</li>
+                    </ul>
+                </div>
+                
+                <div class="px-6 pb-6 pt-0 space-y-2">
+                    <a href="https://wa.me/917011593567?text=Hi!%20I%20need%20Social%20Media%20Handling%20for%20my%20business%20brand." 
+                       target="_blank" 
+                       class="block w-full text-center bg-[#4f46e5] text-white py-3 rounded-xl text-xs font-black tracking-wider uppercase hover:bg-indigo-700 shadow-md hover:shadow-lg transition">
+                        BUILD YOUR BRAND PRESENCE
+                    </a>
+                    <button @click="detailsOpen = !detailsOpen" class="w-full text-center text-slate-400 hover:text-slate-600 text-xs font-semibold py-1">
+                        <span x-text="detailsOpen ? 'Hide Info' : 'Show Deliverables &rarr;'"></span>
+                    </button>
+                    
+                    <div x-show="detailsOpen" class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl space-y-1" style="display: none;">
+                        <p class="font-bold text-[#01204E]">Includes:</p>
+                        <p>✓ Multi-platform posting automation</p>
+                        <p>✓ Tailored Reels/Posts scripts & aesthetic visual layouts</p>
+                        <p>✓ Active monitoring, hashtag arrays, and outreach campaigns</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Facebook Page Setup -->
+            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between"
+                 x-data="{ detailsOpen: false }">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center">
+                            <i data-lucide="facebook" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest bg-blue-50 text-blue-600 px-2.5 py-1 rounded-full font-bold">Facebook</span>
+                    </div>
+                    <h4 class="font-extrabold text-lg text-slate-900 mb-3 heading-font tracking-tight uppercase">FB PAGE SETUP</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 mb-6 font-medium">
+                        <li class="flex items-center gap-2"><span class="text-blue-500 text-xs">●</span> Page Creation</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-500 text-xs">●</span> Page Optimization</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-500 text-xs">●</span> Content Creation</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-500 text-xs">●</span> Page Management</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-500 text-xs">●</span> Increase Engagement</li>
+                    </ul>
+                </div>
+                
+                <div class="px-6 pb-6 pt-0 space-y-2">
+                    <a href="https://wa.me/917011593567?text=Hi!%20I%20need%20a%20Facebook%20Business%20Page%20fully%20created%20and%20optimized." 
+                       target="_blank" 
+                       class="block w-full text-center bg-[#1877f2] text-white py-3 rounded-xl text-xs font-black tracking-wider uppercase hover:bg-blue-600 shadow-md hover:shadow-lg transition">
+                        CREATE • OPTIMIZE • GROW
+                    </a>
+                    <button @click="detailsOpen = !detailsOpen" class="w-full text-center text-slate-400 hover:text-slate-600 text-xs font-semibold py-1">
+                        <span x-text="detailsOpen ? 'Hide Info' : 'Show Deliverables &rarr;'"></span>
+                    </button>
+                    
+                    <div x-show="detailsOpen" class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl space-y-1" style="display: none;">
+                        <p class="font-bold text-[#01204E]">Includes:</p>
+                        <p>✓ Cover banner & logo professional layout asset</p>
+                        <p>✓ Business button link (CTA link directly to WhatsApp/Shop)</p>
+                        <p>✓ Initial organic outreach plan & Page Trust scoring</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Google Business Profile Setup -->
+            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between"
+                 x-data="{ detailsOpen: false }">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center">
+                            <i data-lucide="store" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-full font-bold">Google Maps</span>
+                    </div>
+                    <h4 class="font-extrabold text-lg text-slate-900 mb-3 heading-font tracking-tight uppercase">GOOGLE PROFILE SETUP</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 mb-6 font-medium">
+                        <li class="flex items-center gap-2"><span class="text-emerald-500 text-xs">●</span> Profile Creation</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-500 text-xs">●</span> Verification Support</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-500 text-xs">●</span> Business Info Setup</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-500 text-xs">●</span> Photos & Posts</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-500 text-xs">●</span> Reviews Management</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-500 text-xs">●</span> Local SEO Booster</li>
+                    </ul>
+                </div>
+                
+                <div class="px-6 pb-6 pt-0 space-y-2">
+                    <a href="https://wa.me/917011593567?text=Hi!%20I%20want%20to%20rank%20my%20local%20business%20on%20Google%20Maps/Google%20My%20Business." 
+                       target="_blank" 
+                       class="block w-full text-center bg-emerald-600 text-white py-3 rounded-xl text-xs font-black tracking-wider uppercase hover:bg-emerald-700 shadow-md hover:shadow-lg transition">
+                        BE VISIBLE IN LOCAL SEARCH
+                    </a>
+                    <button @click="detailsOpen = !detailsOpen" class="w-full text-center text-slate-400 hover:text-slate-600 text-xs font-semibold py-1">
+                        <span x-text="detailsOpen ? 'Hide Info' : 'Show Deliverables &rarr;'"></span>
+                    </button>
+                    
+                    <div x-show="detailsOpen" class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl space-y-1" style="display: none;">
+                        <p class="font-bold text-[#01204E]">Includes:</p>
+                        <p>✓ Geo-tagged photos uploaded for physical storefront boost</p>
+                        <p>✓ Professional verification walkthrough & postcard/video setup help</p>
+                        <p>✓ Targeted local keywords integration to outrank competitors on Maps</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: WhatsApp Business Setup -->
+            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between"
+                 x-data="{ detailsOpen: false }">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center">
+                            <i data-lucide="message-circle" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest bg-green-50 text-green-600 px-2.5 py-1 rounded-full font-bold">WhatsApp</span>
+                    </div>
+                    <h4 class="font-extrabold text-lg text-slate-900 mb-3 heading-font tracking-tight uppercase">WHATSAPP BUSINESS</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 mb-6 font-medium">
+                        <li class="flex items-center gap-2"><span class="text-green-500 text-xs">●</span> Business Profile Setup</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500 text-xs">●</span> Catalog Setup</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500 text-xs">●</span> Auto Reply Setup</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500 text-xs">●</span> WhatsApp API Integration</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500 text-xs">●</span> Broadcast Setup</li>
+                    </ul>
+                </div>
+                
+                <div class="px-6 pb-6 pt-0 space-y-2">
+                    <a href="https://wa.me/917011593567?text=Hi!%20I%20want%20to%20automate%20and%20set%20up%20my%20WhatsApp%20Business%20Automation." 
+                       target="_blank" 
+                       class="block w-full text-center bg-green-600 text-white py-3 rounded-xl text-xs font-black tracking-wider uppercase hover:bg-green-700 shadow-md hover:shadow-lg transition">
+                        PROFESSIONAL BUSINESS PRESENCE
+                    </a>
+                    <button @click="detailsOpen = !detailsOpen" class="w-full text-center text-slate-400 hover:text-slate-600 text-xs font-semibold py-1">
+                        <span x-text="detailsOpen ? 'Hide Info' : 'Show Deliverables &rarr;'"></span>
+                    </button>
+                    
+                    <div x-show="detailsOpen" class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl space-y-1" style="display: none;">
+                        <p class="font-bold text-[#01204E]">Includes:</p>
+                        <p>✓ Automated custom-tailored Greeting and Away messages</p>
+                        <p>✓ Upload and structuring of up to 10 products with professional tags</p>
+                        <p>✓ Broadcast pipeline architecture configured for direct marketing leads</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: E-Commerce's Handling -->
+            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between"
+                 x-data="{ detailsOpen: false }">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-orange-100 text-[#F7941E] rounded-2xl flex items-center justify-center">
+                            <i data-lucide="shopping-cart" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest bg-orange-50 text-[#F7941E] px-2.5 py-1 rounded-full font-bold">E-Com Store</span>
+                    </div>
+                    <h4 class="font-extrabold text-lg text-slate-900 mb-3 heading-font tracking-tight uppercase">E-COMMERCE HANDLING</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 mb-6 font-medium">
+                        <li class="flex items-center gap-2"><span class="text-orange-500 text-xs">●</span> Store Setup</li>
+                        <li class="flex items-center gap-2"><span class="text-orange-500 text-xs">●</span> Product Listing</li>
+                        <li class="flex items-center gap-2"><span class="text-orange-500 text-xs">●</span> Order Management</li>
+                        <li class="flex items-center gap-2"><span class="text-orange-500 text-xs">●</span> Customer Support Integration</li>
+                        <li class="flex items-center gap-2"><span class="text-orange-500 text-xs">●</span> Sales Growth Tactics</li>
+                    </ul>
+                </div>
+                
+                <div class="px-6 pb-6 pt-0 space-y-2">
+                    <a href="https://wa.me/917011593567?text=Hi!%20I%20want%20to%20build%20and%20grow%20my%20own%20E-commerce%20Online%20Store." 
+                       target="_blank" 
+                       class="block w-full text-center bg-[#f57c00] text-white py-3 rounded-xl text-xs font-black tracking-wider uppercase hover:bg-orange-700 shadow-md hover:shadow-lg transition">
+                        GROW YOUR ONLINE STORE
+                    </a>
+                    <button @click="detailsOpen = !detailsOpen" class="w-full text-center text-slate-400 hover:text-slate-600 text-xs font-semibold py-1">
+                        <span x-text="detailsOpen ? 'Hide Info' : 'Show Deliverables &rarr;'"></span>
+                    </button>
+                    
+                    <div x-show="detailsOpen" class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl space-y-1" style="display: none;">
+                        <p class="font-bold text-[#01204E]">Includes:</p>
+                        <p>✓ SEO optimized keyword-rich product metadata sheets</p>
+                        <p>✓ Live inventory tracker, shipping webhooks integration</p>
+                        <p>✓ Automated abandoned-cart retrieval automation scripts</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7: Shopify Management -->
+            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between"
+                 x-data="{ detailsOpen: false }">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-green-50 text-green-700 rounded-2xl flex items-center justify-center border border-green-200">
+                            <span class="font-extrabold text-2xl heading-font">S</span>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest bg-green-50 text-green-700 px-2.5 py-1 rounded-full font-bold">Shopify</span>
+                    </div>
+                    <h4 class="font-extrabold text-lg text-slate-900 mb-3 heading-font tracking-tight uppercase">SHOPIFY MANAGEMENT</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 mb-6 font-medium">
+                        <li class="flex items-center gap-2"><span class="text-green-600 text-xs">●</span> Store Setup & Design</li>
+                        <li class="flex items-center gap-2"><span class="text-green-600 text-xs">●</span> Theme Customization</li>
+                        <li class="flex items-center gap-2"><span class="text-green-600 text-xs">●</span> Product Management</li>
+                        <li class="flex items-center gap-2"><span class="text-green-600 text-xs">●</span> App Integration</li>
+                        <li class="flex items-center gap-2"><span class="text-green-600 text-xs">●</span> Store Speed Optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="px-6 pb-6 pt-0 space-y-2">
+                    <a href="https://wa.me/917011593567?text=Hi!%20I%20need%20expert%20Shopify%20design%20and%20management%20support." 
+                       target="_blank" 
+                       class="block w-full text-center bg-green-700 text-white py-3 rounded-xl text-xs font-black tracking-wider uppercase hover:bg-green-800 shadow-md hover:shadow-lg transition">
+                        PROFESSIONAL SHOPIFY SUPPORT
+                    </a>
+                    <button @click="detailsOpen = !detailsOpen" class="w-full text-center text-slate-400 hover:text-slate-600 text-xs font-semibold py-1">
+                        <span x-text="detailsOpen ? 'Hide Info' : 'Show Deliverables &rarr;'"></span>
+                    </button>
+                    
+                    <div x-show="detailsOpen" class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl space-y-1" style="display: none;">
+                        <p class="font-bold text-[#01204E]">Includes:</p>
+                        <p>✓ UX design flow upgrade to improve store conversion rate</p>
+                        <p>✓ Key conversion apps integration (reviews, upsell popups, analytics)</p>
+                        <p>✓ Speed scores upgrade to pass Core Web Vitals checks</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8: Accounting Services -->
+            <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between"
+                 x-data="{ detailsOpen: false }">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-slate-100 text-slate-800 rounded-2xl flex items-center justify-center">
+                            <i data-lucide="calculator" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest bg-slate-100 text-slate-800 px-2.5 py-1 rounded-full font-bold">Finance</span>
+                    </div>
+                    <h4 class="font-extrabold text-lg text-slate-900 mb-3 heading-font tracking-tight uppercase">ACCOUNTING SERVICES</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 mb-6 font-medium">
+                        <li class="flex items-center gap-2"><span class="text-slate-800 text-xs">●</span> Day-to-Day Bookkeeping</li>
+                        <li class="flex items-center gap-2"><span class="text-slate-800 text-xs">●</span> Monthly MIS Reports</li>
+                        <li class="flex items-center gap-2"><span class="text-slate-800 text-xs">●</span> Annual Financial Reports</li>
+                        <li class="flex items-center gap-2"><span class="text-slate-800 text-xs">●</span> Bank Reconciliation</li>
+                        <li class="flex items-center gap-2"><span class="text-slate-800 text-xs">●</span> Expense & Revenue Tracking</li>
+                    </ul>
+                </div>
+                
+                <div class="px-6 pb-6 pt-0 space-y-2">
+                    <a href="https://wa.me/917011593567?text=Hi!%20I%20want%20professional%20Accounting%20and%20Bookkeeping%20services%20for%20my%20business." 
+                       target="_blank" 
+                       class="block w-full text-center bg-[#01204E] text-white py-3 rounded-xl text-xs font-black tracking-wider uppercase hover:bg-slate-900 shadow-md hover:shadow-lg transition">
+                        ACCURATE • RELIABLE • TIMELY
+                    </a>
+                    <button @click="detailsOpen = !detailsOpen" class="w-full text-center text-slate-400 hover:text-slate-600 text-xs font-semibold py-1">
+                        <span x-text="detailsOpen ? 'Hide Info' : 'Show Deliverables &rarr;'"></span>
+                    </button>
+                    
+                    <div x-show="detailsOpen" class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl space-y-1" style="display: none;">
+                        <p class="font-bold text-[#01204E]">Includes:</p>
+                        <p>✓ Safe ledger bookkeeping using Tally/Zoho/Quickbooks</p>
+                        <p>✓ Timely tax planning & corporate expense optimization advice</p>
+                        <p>✓ Accurate audit preparation logs for stress-free statutory audits</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- OTHER COMPLIANCES & REGISTRATION MODULE -->
+    <section id="compliance-hub" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-gradient-to-r from-[#01204E] to-[#023375] rounded-3xl p-8 md:p-12 text-white shadow-2xl relative overflow-hidden">
+            <!-- Arcs and visual indicators matching the orange background accent -->
+            <div class="absolute bottom-0 right-0 w-48 h-full bg-[#F7941E] opacity-10 rounded-l-full transform translate-x-12 pointer-events-none"></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="lg:col-span-4 space-y-4">
+                    <span class="px-3.5 py-1 bg-amber-500 text-slate-950 rounded-full text-xs font-bold uppercase tracking-wider">Legal Protection</span>
+                    <h3 class="text-3xl font-black tracking-tight uppercase heading-font leading-none">
+                        OTHER <br class="hidden lg:block"><span class="text-[#F7941E]">COMPLIANCES</span>
+                    </h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        We handle end-to-end statutory registration processes directly with regulatory bodies, keeping your brand compliant, fully audited, and legally bulletproof.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <!-- GST Reg -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition">
+                        <div class="w-12 h-12 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center mb-4 border border-amber-500/20">
+                            <i data-lucide="file-text" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-base mb-1">GST REGISTRATION</h4>
+                        <p class="text-xs text-slate-300">Fast Registration & Filing support for error-free tax optimization.</p>
+                    </div>
+
+                    <!-- Company Reg -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition">
+                        <div class="w-12 h-12 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center mb-4 border border-amber-500/20">
+                            <i data-lucide="building-2" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-base mb-1">COMPANY REGISTRATION</h4>
+                        <p class="text-xs text-slate-300">Pvt Ltd, LLP, Partnership registration and ongoing filings compliance.</p>
+                    </div>
+
+                    <!-- Trademark -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition">
+                        <div class="w-12 h-12 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center mb-4 border border-amber-500/20 text-xs font-black">
+                            TM
+                        </div>
+                        <h4 class="font-bold text-base mb-1">TRADEMARK REGISTRATION</h4>
+                        <p class="text-xs text-slate-300">Secure your brand name, trade logo, and business IP assets.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List of statutory items at bottom matching the orange checkmarks -->
+            <div class="border-t border-white/10 mt-8 pt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="flex items-center gap-2.5 text-xs font-bold text-slate-200">
+                    <span class="text-[#F7941E] text-lg">✔</span> PF REGISTRATION
+                </div>
+                <div class="flex items-center gap-2.5 text-xs font-bold text-slate-200">
+                    <span class="text-[#F7941E] text-lg">✔</span> ESI REGISTRATION
+                </div>
+                <div class="flex items-center gap-2.5 text-xs font-bold text-slate-200">
+                    <span class="text-[#F7941E] text-lg">✔</span> SHOP & ESTABLISHMENT REG
+                </div>
+                <div class="flex items-center gap-2.5 text-xs font-bold text-slate-200">
+                    <span class="text-[#F7941E] text-lg">✔</span> PROFESSIONAL TAX
+                </div>
+                <div class="flex items-center gap-2.5 text-xs font-bold text-slate-200">
+                    <span class="text-[#F7941E] text-lg">✔</span> LABOUR LICENSES
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE PACKAGE & PRICE CUSTOMIZER -->
+    <section id="package-customizer" class="bg-slate-100 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center space-y-3 mb-10">
+                <span class="px-4 py-1.5 bg-orange-100 text-orange-700 rounded-full text-xs font-bold tracking-widest uppercase">
+                    Interactive Service Builder
+                </span>
+                <h3 class="text-2xl md:text-4xl font-extrabold text-[#01204E] heading-font">
+                    BUILD YOUR CUSTOM GROW PLAN
+                </h3>
+                <p class="text-slate-500 max-w-xl mx-auto text-sm">
+                    Select the services your business needs. Generate a tailor-made proposal list and initiate a custom 7-Day trial on WhatsApp instantly.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Selectors (Left) -->
+                <div class="lg:col-span-8 space-y-4">
+                    <h4 class="font-bold text-slate-700 text-sm mb-2">Select Services to Include:</h4>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Service item -->
+                        <div @click="toggleService('yt')" 
+                             :class="selectedServices.yt ? 'border-red-500 bg-red-50/20' : 'border-slate-200 bg-white'" 
+                             class="p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between select-none shadow-sm hover:border-[#01204E]">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-bold text-sm">YT</span>
+                                <span class="font-extrabold text-sm text-slate-800">YouTube Handling</span>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center" :class="selectedServices.yt ? 'bg-red-500 border-red-500' : 'border-slate-300'">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-white" x-show="selectedServices.yt"></i>
+                            </div>
+                        </div>
+
+                        <!-- Service item -->
+                        <div @click="toggleService('sm')" 
+                             :class="selectedServices.sm ? 'border-purple-500 bg-purple-50/20' : 'border-slate-200 bg-white'" 
+                             class="p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between select-none shadow-sm hover:border-[#01204E]">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-sm">SM</span>
+                                <span class="font-extrabold text-sm text-slate-800">Social Media Handling</span>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center" :class="selectedServices.sm ? 'bg-purple-500 border-purple-500' : 'border-slate-300'">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-white" x-show="selectedServices.sm"></i>
+                            </div>
+                        </div>
+
+                        <!-- Service item -->
+                        <div @click="toggleService('fb')" 
+                             :class="selectedServices.fb ? 'border-blue-500 bg-blue-50/20' : 'border-slate-200 bg-white'" 
+                             class="p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between select-none shadow-sm hover:border-[#01204E]">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">FB</span>
+                                <span class="font-extrabold text-sm text-slate-800">Facebook Page Setup</span>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center" :class="selectedServices.fb ? 'bg-blue-500 border-blue-500' : 'border-slate-300'">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-white" x-show="selectedServices.fb"></i>
+                            </div>
+                        </div>
+
+                        <!-- Service item -->
+                        <div @click="toggleService('gb')" 
+                             :class="selectedServices.gb ? 'border-emerald-500 bg-emerald-50/20' : 'border-slate-200 bg-white'" 
+                             class="p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between select-none shadow-sm hover:border-[#01204E]">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm">GB</span>
+                                <span class="font-extrabold text-sm text-slate-800">Google Profile Setup</span>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center" :class="selectedServices.gb ? 'bg-emerald-500 border-emerald-500' : 'border-slate-300'">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-white" x-show="selectedServices.gb"></i>
+                            </div>
+                        </div>
+
+                        <!-- Service item -->
+                        <div @click="toggleService('wa')" 
+                             :class="selectedServices.wa ? 'border-green-500 bg-green-50/20' : 'border-slate-200 bg-white'" 
+                             class="p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between select-none shadow-sm hover:border-[#01204E]">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-green-100 text-green-600 flex items-center justify-center font-bold text-sm">WA</span>
+                                <span class="font-extrabold text-sm text-slate-800">WhatsApp Business Setup</span>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center" :class="selectedServices.wa ? 'bg-green-500 border-green-500' : 'border-slate-300'">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-white" x-show="selectedServices.wa"></i>
+                            </div>
+                        </div>
+
+                        <!-- Service item -->
+                        <div @click="toggleService('ec')" 
+                             :class="selectedServices.ec ? 'border-orange-500 bg-orange-50/20' : 'border-slate-200 bg-white'" 
+                             class="p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between select-none shadow-sm hover:border-[#01204E]">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-sm">EC</span>
+                                <span class="font-extrabold text-sm text-slate-800">E-Commerce Handling</span>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center" :class="selectedServices.ec ? 'bg-orange-500 border-orange-500' : 'border-slate-300'">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-white" x-show="selectedServices.ec"></i>
+                            </div>
+                        </div>
+
+                        <!-- Service item -->
+                        <div @click="toggleService('sy')" 
+                             :class="selectedServices.sy ? 'border-green-600 bg-green-50/20' : 'border-slate-200 bg-white'" 
+                             class="p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between select-none shadow-sm hover:border-[#01204E]">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-green-50 text-green-700 flex items-center justify-center font-bold text-sm">SY</span>
+                                <span class="font-extrabold text-sm text-slate-800">Shopify Management</span>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center" :class="selectedServices.sy ? 'bg-green-700 border-green-700' : 'border-slate-300'">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-white" x-show="selectedServices.sy"></i>
+                            </div>
+                        </div>
+
+                        <!-- Service item -->
+                        <div @click="toggleService('ac')" 
+                             :class="selectedServices.ac ? 'border-slate-800 bg-slate-50' : 'border-slate-200 bg-white'" 
+                             class="p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between select-none shadow-sm hover:border-[#01204E]">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-sm">AC</span>
+                                <span class="font-extrabold text-sm text-slate-800">Accounting Services</span>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center" :class="selectedServices.ac ? 'bg-slate-800 border-slate-800' : 'border-slate-300'">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-white" x-show="selectedServices.ac"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Quote Engine (Right) -->
+                <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200 shadow-xl space-y-6">
+                    <h4 class="font-black text-lg text-[#01204E] heading-font pb-2 border-b border-slate-100">Your custom quote</h4>
+                    
+                    <div class="space-y-3">
+                        <p class="text-xs text-slate-400 font-bold uppercase">Included services:</p>
+                        
+                        <div class="space-y-2">
+                            <!-- Fallback if none chosen -->
+                            <div x-show="selectedCount() === 0" class="text-sm text-slate-400 py-4 text-center border-2 border-dashed border-slate-100 rounded-xl">
+                                Select at least one service to generate custom trial booking
+                            </div>
+
+                            <template x-for="(val, key) in selectedServices" :key="key">
+                                <div x-show="val" class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                    <span class="text-xs font-bold text-slate-700" x-text="getServiceName(key)"></span>
+                                    <span class="text-[10px] font-black tracking-wider text-green-700 bg-green-100 px-2.5 py-0.5 rounded-full uppercase">7 DAY TRIAL ACTIVE</span>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-slate-500">Total Services Selected:</span>
+                            <span class="text-lg font-black text-[#01204E]" x-text="selectedCount()"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-slate-500">Security / Upfront Fee:</span>
+                            <span class="text-base font-black text-green-600 uppercase">₹0 (Free Trial)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-slate-500">Lock-in period:</span>
+                            <span class="text-xs font-black text-orange-600 uppercase">NO COMMITMENT</span>
+                        </div>
+                    </div>
+
+                    <a :href="getWhatsAppMessage()" 
+                       target="_blank" 
+                       class="block w-full py-4 text-center text-white bg-green-600 hover:bg-green-700 font-bold rounded-xl transition shadow-lg shadow-green-600/30 flex items-center justify-center gap-2"
+                       :class="selectedCount() === 0 ? 'pointer-events-none opacity-50' : ''">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.963C16.588 2.015 14.117 1 11.503 1c-5.44 0-9.866 4.372-9.87 9.802 0 1.814.48 3.59 1.39 5.169l-.993 3.63 3.771-.976zm11.565-6.802c-.27-.135-1.598-.788-1.848-.879-.25-.09-.432-.136-.613.136-.18.272-.7.879-.858 1.06-.16.182-.318.204-.589.07-2.28-1.124-3.51-1.83-4.9-4.223-.367-.63.367-.585 1.05-1.948.12-.243.06-.453-.03-.589-.09-.135-.613-1.477-.84-2.022-.22-.53-.443-.457-.613-.466-.16-.008-.34-.01-.52-.01-.18 0-.477.067-.727.34-.25.272-.953.931-.953 2.27 0 1.338.977 2.628 1.114 2.81.135.183 1.92 2.931 4.652 4.114.65.28 1.157.446 1.55.572.653.208 1.248.178 1.717.108.524-.078 1.598-.654 1.824-1.28.227-.627.227-1.163.16-1.272-.068-.11-.25-.181-.52-.316z"/>
+                        </svg>
+                        <span>BOOK 7-DAY TRIAL NOW</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUE PROPS BANNER -->
+    <section class="bg-white border-t border-slate-200 py-12 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+            
+            <div class="space-y-2">
+                <div class="w-12 h-12 bg-[#01204E]/5 text-[#01204E] rounded-full flex items-center justify-center mx-auto">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <h5 class="font-extrabold text-sm text-[#01204E]">EXPERT PROFESSIONALS</h5>
+                <p class="text-[11px] text-slate-500">Dedicated legal & digital managers assigned to you.</p>
+            </div>
+
+            <div class="space-y-2">
+                <div class="w-12 h-12 bg-[#01204E]/5 text-[#01204E] rounded-full flex items-center justify-center mx-auto">
+                    <i data-lucide="indian-rupee" class="w-6 h-6"></i>
+                </div>
+                <h5 class="font-extrabold text-sm text-[#01204E]">AFFORDABLE PRICING</h5>
+                <p class="text-[11px] text-slate-500">Premium execution planned to fit startup budgets.</p>
+            </div>
+
+            <div class="space-y-2">
+                <div class="w-12 h-12 bg-[#01204E]/5 text-[#01204E] rounded-full flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                </div>
+                <h5 class="font-extrabold text-sm text-[#01204E]">100% ACCURATE</h5>
+                <p class="text-[11px] text-slate-500">Compliance & accounting done right, the first time.</p>
+            </div>
+
+            <div class="space-y-2 col-span-1">
+                <div class="w-12 h-12 bg-[#01204E]/5 text-[#01204E] rounded-full flex items-center justify-center mx-auto">
+                    <i data-lucide="headphones" class="w-6 h-6"></i>
+                </div>
+                <h5 class="font-extrabold text-sm text-[#01204E]">COMPLETE SUPPORT</h5>
+                <p class="text-[11px] text-slate-500">Friendly customer helpline always on call.</p>
+            </div>
+
+            <div class="space-y-2 col-span-2 md:col-span-1">
+                <div class="w-12 h-12 bg-[#01204E]/5 text-[#01204E] rounded-full flex items-center justify-center mx-auto">
+                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                </div>
+                <h5 class="font-extrabold text-sm text-[#01204E]">RESULT DRIVEN</h5>
+                <p class="text-[11px] text-slate-500">Guaranteed traffic, branding, and scale metrics.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DIRECT CALLBACK FORM / CONTACT SECTION -->
+    <section id="trial-section" class="bg-slate-50 py-12 px-4 border-t border-slate-200">
+        <div class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-3xl p-6 md:p-10 shadow-xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            
+            <div class="md:col-span-5 text-center md:text-left space-y-4">
+                <h4 class="text-2xl font-extrabold text-[#01204E] heading-font">Get Callback In 15 Mins</h4>
+                <p class="text-sm text-slate-500">
+                    Submit your number and choice of service, and one of our dedicated accounts managers will connect with you via call or WhatsApp.
+                </p>
+                <div class="flex items-center justify-center md:justify-start gap-2 text-green-600 font-bold text-xs uppercase tracking-wide">
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+                    Support Desk Online
+                </div>
+            </div>
+
+            <div class="md:col-span-7" x-data="{
+                name: '',
+                phone: '',
+                service: 'All-In-One Service Bundle',
+                submitted: false,
+                sendCallbackQuote() {
+                    if (!this.name || !this.phone) return;
+                    let msg = `Hi One Stop Solutions! I would like to request a callback/trial active set. %0AName: ${encodeURIComponent(this.name)}%0APhone: ${encodeURIComponent(this.phone)}%0AService Requested: ${encodeURIComponent(this.service)}`;
+                    window.open(`https://wa.me/917011593567?text=${msg}`, '_blank');
+                    this.submitted = true;
+                }
+            }">
+                <form @submit.prevent="sendCallbackQuote()" class="space-y-4" x-show="!submitted">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Full Name</label>
+                        <input type="text" x-model="name" required placeholder="Enter your business/individual name" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:border-[#01204E] focus:ring-1 focus:ring-[#01204E] outline-none text-sm font-semibold text-slate-800 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">WhatsApp Number</label>
+                        <input type="tel" x-model="phone" required placeholder="e.g. 9876543210" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:border-[#01204E] focus:ring-1 focus:ring-[#01204E] outline-none text-sm font-semibold text-slate-800 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Primary Service of Interest</label>
+                        <select x-model="service" class="w-full px-4 py-3 border border-slate-200 bg-white rounded-xl focus:border-[#01204E] outline-none text-sm font-semibold text-slate-800 transition">
+                            <option>All-In-One Service Bundle</option>
+                            <option>YouTube Handling</option>
+                            <option>Social Media Handling</option>
+                            <option>FB Page Setup</option>
+                            <option>Google Profile Setup</option>
+                            <option>WhatsApp Business Setup</option>
+                            <option>E-Commerce Handling</option>
+                            <option>Shopify Management</option>
+                            <option>Accounting Services</option>
+                            <option>GST Registration / Trademark / PF Compliance</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-[#01204E] hover:bg-slate-900 text-white font-bold rounded-xl transition text-sm shadow-md flex items-center justify-center gap-2">
+                        <i data-lucide="phone-outgoing" class="w-4 h-4"></i> Send Callback Request
+                    </button>
+                </form>
+
+                <!-- Feedback Panel -->
+                <div x-show="submitted" class="text-center p-6 space-y-4" style="display: none;">
+                    <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
+                        <i data-lucide="check" class="w-8 h-8"></i>
+                    </div>
+                    <h5 class="font-extrabold text-lg text-slate-900">Request Sent Successfully!</h5>
+                    <p class="text-xs text-slate-500">We have compiled your preferences and opened your personal WhatsApp gateway. Please send the pre-written message to initiate your 15-minute quick callback!</p>
+                    <button @click="submitted = false; name = ''; phone = ''" class="text-xs text-[#01204E] hover:underline font-bold">Submit Another Request</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- OFFICIAL CONTACT FOOTER -->
+    <footer id="contact-footer" class="bg-slate-900 text-white py-12 px-4 border-t border-slate-800 relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-[#F7941E] opacity-5 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto text-center space-y-8 relative z-10">
+            
+            <!-- Footer Official Branding with OSS Logo -->
+            <div class="flex flex-col items-center justify-center mb-2">
+                <img src="OSS Logo.jpg" alt="One Stop Solutions Logo" class="h-16 md:h-20 w-auto object-contain rounded-2xl bg-white p-2.5 shadow-lg border border-slate-800 transition-all hover:scale-105 duration-200" onerror="this.style.display='none';">
+            </div>
+
+            <div class="inline-flex flex-col md:flex-row items-center gap-4 md:gap-6 bg-white/5 border border-white/10 p-6 rounded-3xl max-w-xl mx-auto shadow-xl">
+                <div class="w-14 h-14 bg-green-500/10 text-green-500 rounded-full flex items-center justify-center shadow-lg border border-green-500/20">
+                    <i data-lucide="phone-call" class="w-8 h-8 animate-pulse"></i>
+                </div>
+                <div class="text-center md:text-left">
+                    <p class="text-xs uppercase tracking-widest text-slate-400 font-bold">Call / WhatsApp Our Official Desk</p>
+                    <a href="tel:7011593567" class="text-3xl font-black text-white hover:text-[#F7941E] transition tracking-tight heading-font">
+                        7011593567
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-400 max-w-xl mx-auto leading-relaxed">
+                <p class="font-bold text-slate-300">FROM REGISTRATION TO MARKETING - EVERYTHING YOUR BUSINESS NEEDS!</p>
+                <p class="mt-2 text-[11px] text-slate-500">
+                    Disclaimer: Services related to statutory legal compliances are delivered in partnership with authorized company secretaries, accountants, and registered compliance professionals.
+                </p>
+                <p class="mt-4 text-[10px] text-slate-600">
+                    &copy; 2026 One Stop Solutions (OSS). All rights reserved. Built for seamless business operations.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AlpineJS Application Logic -->
+    <script>
+        function ossApp() {
+            return {
+                // Interactive checklist default state
+                selectedServices: {
+                    yt: true,
+                    sm: true,
+                    fb: false,
+                    gb: false,
+                    wa: false,
+                    ec: false,
+                    sy: false,
+                    ac: false
+                },
+                // Toggle single items inside calculator
+                toggleService(key) {
+                    this.selectedServices[key] = !this.selectedServices[key];
+                },
+                // Return descriptive text
+                getServiceName(key) {
+                    const names = {
+                        yt: 'YouTube Handling',
+                        sm: 'Social Media Handling',
+                        fb: 'Facebook Page Setup',
+                        gb: 'Google Profile Setup',
+                        wa: 'WhatsApp Business Setup',
+                        ec: 'E-Commerce Handling',
+                        sy: 'Shopify Management',
+                        ac: 'Accounting Services'
+                    };
+                    return names[key] || '';
+                },
+                // Get active count
+                selectedCount() {
+                    return Object.values(this.selectedServices).filter(Boolean).length;
+                },
+                // Build pre-filled WhatsApp message URL
+                getWhatsAppMessage() {
+                    let activeList = [];
+                    for (let key in this.selectedServices) {
+                        if (this.selectedServices[key]) {
+                            activeList.push(this.getServiceName(key));
+                        }
+                    }
+                    if (activeList.length === 0) return 'javascript:void(0)';
+                    
+                    let base = "https://wa.me/917011593567?text=";
+                    let text = `Hi One Stop Solutions! I want to configure my custom package & activate my 7-day trial for the following services: %0A%0A${activeList.map(s => `• ${encodeURIComponent(s)}`).join('%0A')}%0A%0APlease get back to me with setup info.`;
+                    return base + text;
+                }
+            }
+        }
+        
+        // Initialize Lucide Icons on DOM load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
